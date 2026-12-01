@@ -1,9 +1,14 @@
 {
   "product": "AutoSnip",
   "publisher": "YoukaiDigital",
-  "latest": "0.3.9",
+  "latest": "0.3.10",
   "download_base": "https://github.com/RemiliaBandxz/youkai808-releases/raw/main/",
   "versions": [
+    {
+      "version": "0.3.10",
+      "windows": "https://github.com/RemiliaBandxz/youkai808-releases/releases/download/autosnip-v0.3.10/AutoSnip-v0.3.10-Setup.exe",
+      "size": 298282560
+    },
     {
       "version": "0.3.9",
       "windows": "https://github.com/RemiliaBandxz/youkai808-releases/releases/download/autosnip-v0.3.9/AutoSnip-v0.3.9-Setup.exe",
