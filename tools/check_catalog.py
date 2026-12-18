@@ -58,6 +58,20 @@ for hid, words in HIDDEN.items():
                 if rel_ == "paddle-live-prices.json": t = t.replace("mix assistant (satori) hidden", "")
                 for w in words:
                     if w in t: errs.append(f"hidden product '{hid}' named in {rel_} ('{w}')"); break
+# DEMO products (Remilia 2026-12-18 brought back the Youkai808 trial): the site's Free Trial link must point at the
+# CURRENT installer, so a version bump can't leave the trial on an old build or a deleted file.
+import re
+site = open(os.path.join(root, "docs", "index.html"), encoding="utf-8").read()
+for p in cat.get("products", []):
+    if not p.get("demo") or p.get("wip"): continue
+    try:
+        v = json.load(open(os.path.join(root, p.get("versions", ""))))
+        cur = next(x["windows"] for x in v["versions"] if x["version"] == v["latest"])
+    except Exception as e:
+        errs.append(f"{p['id']}: demo:true but no installable latest version ({e})"); continue
+    if not os.path.isfile(os.path.join(root, cur)): errs.append(f"{p['id']}: demo installer missing: {cur}")
+    for m in re.findall(r'href="[^"]*/(releases/[^"]+)"[^>]*>Free Trial<', site):
+        if p["name"].replace(" ", "") in m and m != cur: errs.append(f"{p['id']}: site Free Trial link is {m}, latest is {cur}")
 import subprocess   # private plugins must never be public (tools/check_private.py)
 if subprocess.run([sys.executable, os.path.join(root, "tools", "check_private.py")]).returncode:
     errs.append("private plugin leak (see above)")
