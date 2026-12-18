@@ -3,7 +3,7 @@
   "hub": {
     "version": "1.60",
     "windows": "https://github.com/RemiliaBandxz/youkai808-releases/raw/main/hub/YoukaiDigitalHub-Setup.exe",
-    "size": 60119552,
+    "size": 60119040,
     "mac": "",
     "owner_pcs": [
       "b0c162ebf196520feec40c4c1ebcfe34525a0988d8db9b1847f904beba1c6a0f"
@@ -22,7 +22,7 @@
       "for": [
         "bass"
       ],
-      "demo": false,
+      "demo": true,
       "name": "Youkai808",
       "registry": "Youkai808",
       "includes": "VST3 \u00b7 CLAP \u00b7 AU \u00b7 includes synth",
@@ -73,7 +73,7 @@
         "Keep it mono down low: ADVANCED > Mono Sub so it still hits on phone speakers and club systems",
         "Automate CHAOS in your DAW on a build-up - everything gets wilder as it rises"
       ],
-      "trial": "3 presets",
+      "trial": "3 Presets, Audio Drops Out Every 5s",
       "price": "$30",
       "buy_url": "https://koumakandigital.xyz/#youkai808",
       "store_product_ids": [],
